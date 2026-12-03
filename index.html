@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Introduction to Databases & RDBMS – Session Guide</title>
+<style>
+:root{--bg:#f4fbf6;--card:#fff;--ink:#16301f;--mut:#58705f;--bd:#d3eadb;--soft:#e6f6ec;--g:#22a85a;--c:#22a85a;--code:#0e2a1a;--ci:#d6f6e0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a13;--card:#17261c;--ink:#e4f3e8;--mut:#9ab5a1;--bd:#2a4634;--soft:#1e3527;--code:#08120c;--ci:#c9f0d5}}
+:root[data-theme="dark"]{--bg:#0f1a13;--card:#17261c;--ink:#e4f3e8;--mut:#9ab5a1;--bd:#2a4634;--soft:#1e3527;--code:#08120c;--ci:#c9f0d5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#22a85a,#0ea5a5,#3b82f6);color:#fff;text-align:center;padding:32px 16px}
+header h1{margin:0;font-size:1.9rem}header p{margin:6px 0 0;opacity:.95}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
+nav a{white-space:nowrap;background:var(--soft);color:var(--ink);text-decoration:none;border-radius:99px;padding:5px 12px;font-size:.84rem}
+main{max-width:960px;margin:0 auto;padding:14px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin:16px 0}
+h2{margin:0 0 10px;color:var(--g)}h3{margin:14px 0 6px}.mut{color:var(--mut);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{border-left:6px solid var(--c);background:var(--soft);border-radius:12px;padding:12px 14px;transition:.2s}
+.card:hover{transform:translateY(-3px)}.card b{color:var(--c)}
+.box{background:var(--soft);border-left:5px solid var(--g);border-radius:10px;padding:10px 14px;margin:10px 0}
+pre{background:var(--code);color:var(--ci);padding:12px 14px;border-radius:10px;overflow-x:auto;font-size:.85rem;line-height:1.5;margin:8px 0}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.88em}
+.sw{overflow-x:auto}table{border-collapse:collapse;font-size:.88rem}th,td{border:1px solid var(--bd);padding:5px 10px;text-align:left}th{background:var(--soft)}
+.cmp{width:100%}.cmp td,.cmp th{white-space:normal}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tabs button{border:2px solid var(--t);background:var(--card);color:var(--t);font-weight:700;border-radius:99px;padding:5px 14px;cursor:pointer;font:inherit;font-weight:700}
+.tabs button.on{background:var(--t);color:#fff}
+.pane{border:2px solid var(--c);border-radius:14px;padding:14px;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.chips button{background:var(--soft);color:var(--ink);border:1px solid var(--bd);border-radius:8px;padding:5px 10px;font:inherit;font-size:.82rem;cursor:pointer}
+.chips button.on{background:var(--g);color:#fff;border-color:var(--g)}
+#res tr{animation:pop .4s backwards}#res th{background:var(--g);color:#fff}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.st{padding:6px 12px;border-radius:99px;background:var(--soft);border:2px solid transparent;font-weight:600;font-size:.85rem;transition:.25s}
+.st.on{background:var(--c);color:#fff;transform:scale(1.1)}.st.done{border-color:var(--c)}
+.ctl button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;cursor:pointer;margin-right:6px}.ctl button.alt{background:var(--soft);color:var(--ink);border:1px solid var(--bd)}
+.q{margin:12px 0;padding:12px;border-radius:12px;background:var(--soft)}
+.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt.r{background:#16a34a;color:#fff}.opt.w{background:#dc2626;color:#fff}.why{display:none;color:var(--mut);font-size:.9rem;margin-top:6px}
+footer{text-align:center;color:var(--mut);padding:18px;font-size:.85rem}
+</style></head><body>
+<header><h1>Introduction to Databases &amp; RDBMS</h1><p>Concepts · the relational model · ACID demo · quiz</p></header>
+<nav><a href="#s1">Database</a><a href="#s2">Types</a><a href="#s3">RDBMS</a><a href="#s4">Anatomy</a><a href="#s5">ACID demo</a><a href="#s8">Quiz</a></nav>
+<main>
+
+<section id="s1"><h2>1. What is a database?</h2>
+<p><b>Data</b> is raw facts (a name, a mark, a date). A <b>database</b> is an organised collection of related data, stored so it can be easily accessed, managed and updated. A <b>DBMS</b> (Database Management System) is the software that lets us create, read, update and delete that data safely.</p>
+<div class="box"><b>Analogy:</b> A database is a well-organised library. The DBMS is the librarian who knows where every book is, who may borrow it, and keeps the catalogue correct.</div>
+<h3>Why not just use Excel or files?</h3>
+<div class="grid">
+<div class="card" style="--c:#ef4444"><b>Scale</b><br>Millions of rows and many users at once.</div>
+<div class="card" style="--c:#f59e0b"><b>Integrity</b><br>Rules stop wrong or duplicate data.</div>
+<div class="card" style="--c:#3b82f6"><b>Security</b><br>Control who can see or change what.</div>
+<div class="card" style="--c:#8b5cf6"><b>Speed</b><br>Indexes and optimisers find data fast.</div>
+<div class="card" style="--c:#0ea5a5"><b>Recovery</b><br>Backups and logs protect against failure.</div></div></section>
+
+<section id="s2"><h2>2. Types of databases</h2>
+<div class="grid">
+<div class="card" style="--c:#22a85a"><b>Relational (SQL)</b><br>Data in tables with rows and columns, linked by keys. MySQL, PostgreSQL, SQL Server, Oracle.</div>
+<div class="card" style="--c:#f59e0b"><b>Document</b><br>JSON-like documents. MongoDB.</div>
+<div class="card" style="--c:#3b82f6"><b>Key-Value</b><br>Simple key to value lookups. Redis.</div>
+<div class="card" style="--c:#8b5cf6"><b>Graph</b><br>Nodes and relationships. Neo4j.</div>
+<div class="card" style="--c:#ef4444"><b>Column-family</b><br>Wide, distributed data. Cassandra.</div></div>
+<p class="mut">Choose by the shape of your data and the guarantees you need. Structured, related data with strong consistency usually points to a relational database.</p></section>
+
+<section id="s3"><h2>3. RDBMS: the relational model</h2>
+<p>An <b>RDBMS</b> stores data in <b>tables</b> (relations) and connects them using keys. The idea comes from E. F. Codd’s relational model (1970).</p>
+<div class="sw"><table><tr><th>Term</th><th>Also called</th><th>Meaning</th></tr>
+<tr><td><b>Table</b></td><td>Relation</td><td>A set of rows about one kind of thing (students)</td></tr>
+<tr><td><b>Row</b></td><td>Record, tuple</td><td>One item, e.g. one student</td></tr>
+<tr><td><b>Column</b></td><td>Field, attribute</td><td>One property, e.g. city</td></tr>
+<tr><td><b>Schema</b></td><td>Structure</td><td>The design of tables, columns and types</td></tr>
+<tr><td><b>Primary key</b></td><td>PK</td><td>Column that uniquely identifies each row</td></tr>
+<tr><td><b>Foreign key</b></td><td>FK</td><td>Column that points to another table’s primary key</td></tr></table></div>
+<h3>Relationships between tables</h3>
+<div class="grid">
+<div class="card" style="--c:#0ea5a5"><b>One-to-One</b><br>One person has one passport.</div>
+<div class="card" style="--c:#3b82f6"><b>One-to-Many</b><br>One course has many students.</div>
+<div class="card" style="--c:#8b5cf6"><b>Many-to-Many</b><br>Students and courses, via a linking table.</div></div>
+<h3>ACID: the safety promise of a transaction</h3>
+<p class="mut">Think of transferring money from account A to B.</p>
+<div class="grid">
+<div class="card" style="--c:#ef4444"><b>A · Atomicity</b><br>All steps happen or none do. No money vanishes mid-transfer.</div>
+<div class="card" style="--c:#f59e0b"><b>C · Consistency</b><br>Rules always hold, e.g. balance never below zero.</div>
+<div class="card" style="--c:#3b82f6"><b>I · Isolation</b><br>Simultaneous transactions do not disturb each other.</div>
+<div class="card" style="--c:#22a85a"><b>D · Durability</b><br>Once committed, the change survives a crash.</div></div>
+<h3>DBMS vs RDBMS</h3>
+<div class="sw"><table class="cmp"><tr><th>Point</th><th>DBMS</th><th>RDBMS</th></tr>
+<tr><td>Storage</td><td>Files, hierarchies or other models</td><td>Tables with rows and columns</td></tr>
+<tr><td>Relationships</td><td>Usually not enforced</td><td>Enforced with keys</td></tr>
+<tr><td>Integrity and ACID</td><td>Limited</td><td>Strong support</td></tr>
+<tr><td>Normalization</td><td>Not supported</td><td>Supported</td></tr>
+<tr><td>Examples</td><td>File systems, early hierarchical systems</td><td>MySQL, PostgreSQL, SQL Server, Oracle, SQLite</td></tr></table></div></section>
+
+<section id="s4"><h2>4. Anatomy of a table (click a term)</h2>
+<p class="mut">Pick a term and see exactly which part of the table it points to.</p>
+<div class="chips" id="an"></div>
+<div class="sw"><table id="at"></table></div>
+<div class="box" id="ae"></div></section>
+
+<section id="s5"><h2>5. ACID demo: transfer ₹200 from A to B</h2>
+<p>A transfer has two steps: <b>debit A</b>, then <b>credit B</b>. What if the system crashes in between? Try it with and without a transaction.</p>
+<div class="grid">
+<div class="card" style="--c:#3b82f6"><b>Account A</b><div id="ba" style="font-size:1.6rem;font-weight:700">₹1000</div></div>
+<div class="card" style="--c:#22a85a"><b>Account B</b><div id="bb" style="font-size:1.6rem;font-weight:700">₹500</div></div>
+<div class="card" style="--c:#f59e0b"><b>Total in bank</b><div id="bt" style="font-size:1.6rem;font-weight:700">₹1500</div></div></div>
+<p><label><input type="checkbox" id="tx" checked> Run inside a transaction (atomic)</label></p>
+<div class="ctl"><button onclick="xfer(false)">Transfer normally</button><button onclick="xfer(true)" style="background:#dc2626">Transfer, crash after debit</button><button class="alt" onclick="rst()">Reset</button></div>
+<div class="box" id="xm">Choose an action.</div></section>
+
+<section id="s8"><h2>8. Quick quiz</h2><div id="qz"></div><p id="sc" style="font-weight:700"></p></section>
+
+<section><h2>Discussion and practice</h2><ol>
+<li>Name three things in your daily life that are stored in a database (a bank, a shopping app, a college portal) and what each stores.</li>
+<li>For a hospital, list the tables you would create and mark a primary key for each.</li>
+<li>Pick two of those tables and say how they are related (one-to-one, one-to-many or many-to-many).</li>
+<li>Which database type would you choose for a social network’s friend connections, and why?</li>
+<li>Explain ACID to a friend using a bank transfer.</li></ol>
+<div class="box"><b>Coming next:</b> SQL, the language we use to talk to an RDBMS.</div></section>
+</main><footer>Introduction to Databases &amp; RDBMS · session guide</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const H=["id","name","city","course_id"],R=[[1,"Asha","Kochi",1],[2,"Ravi","Chennai",2],[3,"Meera","Kochi",1]];
+const A=[
+["Table","#22a85a","The whole grid is one <b>table</b> (relation): it stores everything about one kind of thing, here students.",()=>true],
+["Row","#3b82f6","A <b>row</b> (record or tuple) is one student. Here, Ravi’s full record is highlighted.",(r,c)=>r===1],
+["Column","#f59e0b","A <b>column</b> (field or attribute) is one property of every student. Here, city.",(r,c)=>c===2],
+["Cell","#8b5cf6","A <b>cell</b> holds a single value. This one says Meera lives in Kochi.",(r,c)=>r===2&&c===2],
+["Primary key","#ef4444","<b>id</b> is the primary key: unique and never empty, so every student can be found without confusion.",(r,c)=>c===0],
+["Foreign key","#0ea5a5","<b>course_id</b> is a foreign key: it points to the primary key of a separate courses table, linking the two.",(r,c)=>c===3],
+["Schema","#64748b","The <b>schema</b> is the design: the column names and their types. The header row hints at it.",(r,c)=>r===-1]];
+function pick(i){const[a,col,t,f]=A[i];document.querySelectorAll("#an button").forEach((b,j)=>b.classList.toggle("on",j===i));
+ const all=i===0;
+ $("at").innerHTML="<tr>"+H.map((h,c)=>`<th style="${(i===6||all)?"background:"+col+";color:#fff":""}">${h}</th>`).join("")+"</tr>"+R.map((r,ri)=>"<tr>"+r.map((v,c)=>`<td style="${(!all&&f(ri,c))?"background:"+col+";color:#fff;font-weight:700":all?"background:"+col+"22":""}">${v}</td>`).join("")+"</tr>").join("");
+ $("ae").style.borderLeftColor=col;$("ae").innerHTML=t}
+A.forEach((a,i)=>{const b=document.createElement("button");b.textContent=a[0];b.onclick=()=>pick(i);$("an").appendChild(b)});pick(0);
+
+let bal=[1000,500];
+function rf(){$("ba").textContent="₹"+bal[0];$("bb").textContent="₹"+bal[1];$("bt").textContent="₹"+(bal[0]+bal[1])}
+function rst(){bal=[1000,500];rf();$("xm").innerHTML="Reset. Choose an action."}
+function xfer(crash){const tx=$("tx").checked;const pre=bal.slice();bal[0]-=200;rf();
+ if(!crash){bal[1]+=200;rf();$("xm").innerHTML="✔ <b>Success.</b> A lost ₹200, B gained ₹200, total unchanged.";return}
+ if(tx){bal=pre;rf();$("xm").innerHTML="↩ <b>Crash detected, transaction rolled back.</b> Atomicity means all steps happen or none do, so both accounts are back to their original balances."}
+ else{$("xm").innerHTML="⚠ <b>Crash after the debit, no transaction.</b> A lost ₹200 but B never received it. Money vanished and consistency is broken. Tick the transaction box and try again."}}
+
+const Q=[
+["What does DBMS stand for?",["Data Backup Management System","Database Management System","Digital Base Mapping Software","Data Binding Model System"],1,"A DBMS is the software that manages a database."],
+["In an RDBMS, a row is also called a…",["Attribute","Schema","Tuple","Relation"],2,"Row, record and tuple mean the same thing."],
+["Which of these is a relational database?",["MongoDB","Redis","PostgreSQL","Neo4j"],2,"PostgreSQL stores data in related tables. The others are document, key-value and graph."],
+["One course has many students. This relationship is…",["One-to-One","One-to-Many","Many-to-Many","None"],1,"One course on one side, many students on the other."],
+["Which column links a table to another table’s primary key?",["Candidate key","Primary key","Foreign key","Schema"],2,"A foreign key refers to a primary key elsewhere."],
+["Which ACID property says all steps happen or none do?",["Atomicity","Consistency","Isolation","Durability"],0,"Atomicity means all or nothing."],
+["Which ACID property keeps committed data safe after a crash?",["Atomicity","Isolation","Consistency","Durability"],3,"Durability means committed changes survive failures."],
+["A key advantage of an RDBMS over plain files is…",["No need for design","Enforced relationships and integrity","Cannot store text","Only one user at a time"],1,"RDBMS enforce keys and rules to keep data correct."]];
+let sc=0,an=0;
+Q.forEach((q,i)=>{const d=document.createElement("div");d.className="q";d.innerHTML="<b>Q"+(i+1)+".</b> "+q[0];
+ q[1].forEach((o,j)=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+  b.onclick=()=>{if(d.dataset.x)return;d.dataset.x=1;an++;d.querySelectorAll(".opt")[q[2]].classList.add("r");if(j===q[2])sc++;else b.classList.add("w");d.querySelector(".why").style.display="block";$("sc").textContent="Score: "+sc+" / "+an+" (of "+Q.length+")"};d.appendChild(b)});
+ const w=document.createElement("div");w.className="why";w.textContent=q[3];d.appendChild(w);$("qz").appendChild(d)});
+</script></body></html>
